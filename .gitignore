@@ -63,3 +63,5 @@ lib/emails/marketing
 # changelog and docs
 changelog
 .docs
+# Local env files pulled from Vercel (contain database credentials)
+.env*

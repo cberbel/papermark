@@ -187,7 +187,8 @@ export const authOptions: NextAuthOptions = {
         httpOnly: true,
         sameSite: "lax",
         path: "/",
-        domain: VERCEL_DEPLOYMENT ? ".papermark.com" : undefined,
+        // Self-hosted: host-only cookie unless a cookie domain is configured.
+        domain: process.env.NEXTAUTH_COOKIE_DOMAIN || undefined,
         secure: VERCEL_DEPLOYMENT,
       },
     },

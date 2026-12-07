@@ -45,7 +45,10 @@ export const sendEmail = async ({
   const html = await render(react);
   const plainText = toPlainText(html);
 
+  // Self-hosted: every e-mail must leave from a domain verified in our own
+  // Resend account. EMAIL_FROM overrides the hardcoded papermark.com senders.
   const fromAddress =
+    process.env.EMAIL_FROM ??
     from ??
     (marketing
       ? "Marc from Papermark <marc@updates.papermark.com>"
@@ -62,7 +65,11 @@ export const sendEmail = async ({
       from: fromAddress,
       to: test ? "delivered@resend.dev" : to,
       cc: cc,
-      replyTo: marketing ? "marc@papermark.com" : replyTo,
+      replyTo: process.env.EMAIL_FROM
+        ? replyTo
+        : marketing
+          ? "marc@papermark.com"
+          : replyTo,
       subject,
       react,
       scheduledAt,
